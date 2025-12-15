@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="danger">
+    <ion-title>Moje Knihovna</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar color="danger">
+    <ion-segment [(ngModel)]="selectedSegment" value="playing">
+      <ion-segment-button value="playing">
+        <ion-label>Hraji</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="want">
+        <ion-label>Chci</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="played">
+        <ion-label>Dohráno</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    @for (game of getFilteredGames(); track game.id) {
+      <ion-item [routerLink]="['/game-detail', game.id]" detail>
+        <ion-thumbnail slot="start">
+          <img [src]="game.background_image" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ game.name }}</h2>
+        </ion-label>
+        
+        <ion-badge slot="end" [color]="getScoreColor(game.metacritic)">
+           {{ game.metacritic ? game.metacritic : 'N/A' }}
+        </ion-badge>
+      </ion-item>
+    } 
+    @empty {
+      <div class="ion-text-center ion-padding">
+        <p>V této sekci zatím nic nemáš.</p>
+      </div>
+    }
+  </ion-list>
+</ion-content>
